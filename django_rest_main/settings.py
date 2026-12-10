@@ -43,6 +43,8 @@ INSTALLED_APPS = [
 
     # API_APPs
     'api',
+
+    'employees',
 ]
 
 MIDDLEWARE = [
