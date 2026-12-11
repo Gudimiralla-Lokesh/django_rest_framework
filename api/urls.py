@@ -5,7 +5,7 @@ router = DefaultRouter()
 router.register('employees',views.EmployeeViewSet)
 
 
-urlpatterns =[
+urlpatterns = [
     path('students/', views.studentsView),
     path('students/<int:pk>/',views.studentDetailView),
     

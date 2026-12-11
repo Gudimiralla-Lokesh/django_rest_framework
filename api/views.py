@@ -9,6 +9,9 @@ from employees.models import Employee
 from rest_framework.views import APIView
 from rest_framework import mixins,generics
 from rest_framework import viewsets
+from rest_framework.filters import SearchFilter
+from django_filters.rest_framework import DjangoFilterBackend
+# from rest_framework import django_filters
 
 # Create your views here.
     # def studentsView(request):
@@ -144,5 +147,9 @@ def studentDetailView(request,pk):
 class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
-    
+    filterset_fields = ['designation']
+    filter_backends = [SearchFilter,DjangoFilterBackend]
+    search_fields = ['emp_name']
+
+   
         
